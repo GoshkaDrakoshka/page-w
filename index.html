@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no, address=no, date=no">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Page</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#15141b; --card:#211f2a; --card2:#2b2936; --line:#383545;
+  --text:#f7f4f0; --soft:#d5d0dc;
+  --tap:#ffc79c; --tap-bg:#40302b; --ink:#26160d;
+  --ok:#86e5ad; --ok-ink:#0b2516;
+  --safe-b:max(env(safe-area-inset-bottom,0px), var(--tg-safe-area-inset-bottom,0px));
+  --safe-t:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);min-height:100vh;overflow-wrap:anywhere;
+  font:17px/1.4 ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:480px;margin:0 auto;padding:calc(16px + var(--safe-t)) 16px calc(116px + var(--safe-b))}
+button,a.call{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+h1,h2{font-weight:700;line-height:1.25}
+svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.next{background:var(--card2);border-radius:26px;padding:20px 18px 18px}
+.next .rel{font-weight:650;color:var(--tap);font-size:17px}
+.next .time{font-size:38px;font-weight:750;line-height:1.15;margin-top:4px;letter-spacing:-.01em}
+.next h1{font-size:23px;margin-top:6px}
+.next h1.duo{display:grid;grid-template-columns:auto 1fr;gap:9px}
+.next .note{font-size:17px;margin-top:6px}
+.stale{color:var(--soft);font-size:15px;padding:12px 4px 0}
+
+section{margin-top:28px}
+section:first-child{margin-top:0}
+section+.next{margin-top:28px}
+.day{display:flex;align-items:baseline;gap:10px;padding:0 4px 10px}
+.day h2{font-size:21px}
+.day span{color:var(--soft);font-size:16px}
+.box{background:var(--card);border-radius:22px;padding:0 16px}
+.item{padding:16px 0}
+.item+.item{border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:30px 1fr;gap:10px}
+.ico{font-size:22px;line-height:1.25}
+.time{font-size:20px;font-weight:700;line-height:1.3}
+.what{font-size:18px;line-height:1.35}
+.solo .what{padding-top:2px}
+.note{color:var(--soft);font-size:16px;margin-top:2px}
+.go{font-size:18px;font-weight:650;margin-top:3px}
+.next .go{font-size:20px;margin-top:8px}
+.tag{display:inline-block;margin-left:8px;color:var(--tap);font-size:15px;font-weight:650}
+.gone .head{opacity:.72}
+.extra{margin-top:6px;font-size:16px}
+.next .extra{font-size:17px}
+.extra b{font-weight:650}
+
+.copy{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;min-height:54px;
+  margin-top:14px;padding:10px 14px;border-radius:16px;text-align:left;font-weight:650;line-height:1.25;
+  background:var(--tap-bg);color:var(--tap);transition:transform .12s}
+.copy .pin{flex:none;width:24px;font-size:20px;line-height:1;text-align:center}
+.copy .face{flex:1;text-wrap:balance}
+.go .pin{margin-right:8px}
+.copy .st{display:flex;align-items:center;gap:7px;flex:none;font-size:16px}
+.next .copy{background:var(--tap);color:var(--ink);min-height:62px;font-size:19px}
+.copy:active{transform:scale(.98)}
+.copy.ok,.next .copy.ok{background:var(--ok);color:var(--ok-ink)}
+.sel{margin-top:14px;padding:12px 14px;border:2px solid var(--tap);border-radius:14px;font-size:19px;
+  -webkit-user-select:text;user-select:text;white-space:pre-wrap}
+.hint{font-size:15px;color:var(--soft);margin-top:6px}
+a.call{display:flex;align-items:center;gap:10px;min-height:50px;margin-top:10px;padding:8px 16px;border-radius:16px;
+  background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);text-decoration:none;font-weight:600}
+details{margin-top:10px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:8px 16px;cursor:pointer;font-weight:600;list-style:none;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .15s}
+details[open] summary svg{transform:rotate(180deg)}
+details>div{padding:0 16px 16px}
+.long{white-space:pre-wrap;-webkit-user-select:text;user-select:text}
+footer{margin-top:28px;padding:0 4px;color:var(--soft);font-size:15px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + var(--safe-b));background:var(--bg);border-top:1px solid var(--line)}
+.bar>div{max-width:448px;margin:0 auto}
+.bar .copy{margin:0;min-height:56px;background:var(--card2);color:var(--text)}
+.bar .lab{display:block;font-size:14px;font-weight:600;color:var(--soft)}
+.bar .copy.ok .lab{color:inherit}
+.bar .sel{margin:0 0 8px}
+.bar .hint{margin:0 0 10px}
+
+.blank{min-height:70vh;display:grid;place-content:center;justify-items:center;gap:16px;color:var(--soft)}
+.blank button{min-height:50px;padding:0 22px;border-radius:16px;background:var(--card2);color:var(--text);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="m" aria-live="off"></main>
+<div id="b"></div>
+<script>
+(() => {
+'use strict';
+const main = document.getElementById('m'), bar = document.getElementById('b');
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ICONS = {
+  copy: ['M9 9h10v11H9z', 'M5 15V4h10'],
+  ok: ['M5 12.5l4.5 4.5L19 7.5'],
+  call: ['M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z'],
+  down: ['M6 9l6 6 6-6']
+};
+let data = null, plain = '', offline = false, sign = '', tg = null, busy = false;
+
+/* ---------- small helpers ---------- */
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+function el(tag, cls, ...kids) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  e.append(...kids.filter(k => k != null && k !== ''));
+  return e;
+}
+function icon(name) {
+  const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg');
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('aria-hidden', 'true');
+  for (const d of ICONS[name]) {
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', d);
+    s.append(p);
+  }
+  return s;
+}
+const toBytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+function toText(bytes) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 4096) s += String.fromCharCode(...bytes.subarray(i, i + 4096));
+  return btoa(s);
+}
+
+/* ---------- opening the file ---------- */
+function keys() {
+  const m = /[#&?]k=([A-Za-z0-9_-]{43})(?![A-Za-z0-9_-])/.exec(location.hash);
+  return [...new Set([m && m[1], store.get('k')].filter(Boolean))];
+}
+async function open(bytes) {
+  for (const k of keys()) {
+    try {
+      const key = await crypto.subtle.importKey('raw', toBytes(k), 'AES-GCM', false, ['decrypt']);
+      const out = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.subarray(0, 12) }, key, bytes.subarray(12));
+      const text = new TextDecoder().decode(out);
+      return { k, text, json: JSON.parse(text) };
+    } catch {}
+  }
+  return null;
+}
+function accept(r) {
+  store.set('k', r.k);
+  if (r.text === plain) return;
+  plain = r.text;
+  data = r.json;
+  render();
+}
+async function load() {
+  if (busy) return;
+  if (!keys().length) return blank('Nothing here.');
+  busy = true;
+  try {
+    if (!data) {
+      const saved = store.get('c');
+      const r = saved && await open(toBytes(saved));
+      if (r) accept(r);
+    }
+    let bytes = null;
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 10000);
+    try {
+      const res = await fetch('data.enc?t=' + Date.now(), { cache: 'no-store', signal: stop.signal });
+      if (res.ok) bytes = new Uint8Array(await res.arrayBuffer());
+    } catch {}
+    clearTimeout(timer);
+    if (!bytes || bytes.length < 29) {
+      offline = true;
+      if (data) foot(); else blank('Couldn\u2019t load.', true);
+      return;
+    }
+    const r = await open(bytes);
+    if (!r) {                       // key no longer fits: forget everything
+      store.del('c'); store.del('k');
+      data = null; plain = '';
+      return blank('Nothing here.');
+    }
+    offline = false;
+    store.set('c', toText(bytes));
+    accept(r);
+    foot();
+  } finally { busy = false; }
+}
+function blank(text, retry) {
+  bar.replaceChildren();
+  const box = el('div', 'blank', el('p', '', text));
+  if (retry) {
+    const b = el('button', '', 'Try again');
+    b.onclick = load;
+    box.append(b);
+  }
+  main.replaceChildren(box);
+}
+
+/* ---------- time ---------- */
+function clock() {
+  const p = {};
+  for (const x of new Intl.DateTimeFormat('en-GB', { timeZone: data.tz, hourCycle: 'h23', year: 'numeric',
+    month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date())) p[x.type] = x.value;
+  return { date: `${p.year}-${p.month}-${p.day}`, min: +p.hour * 60 + +p.minute };
+}
+const utc = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const gap = (iso, now) => Math.round((utc(iso) - utc(now.date)) / 864e5);
+const dayName = iso => DAYS[utc(iso).getUTCDay()];
+const dayDate = iso => utc(iso).getUTCDate() + ' ' + MONTHS[utc(iso).getUTCMonth()];
+const over = (iso, i, now) => iso < now.date || (iso === now.date && i.until != null && now.min >= i.until);
+function relative(iso, i, now) {
+  const n = gap(iso, now);
+  if (n === 0) {
+    const left = i.exact ? i.start - now.min : null;
+    if (left == null) return 'Today';
+    if (left <= 0) return 'Today, now';
+    if (left < 60) return `Today, in ${left} min`;
+    return `Today, in ${Math.floor(left / 60)} h${left % 60 ? ' ' + left % 60 + ' min' : ''}`;
+  }
+  if (n === 1) return 'Tomorrow, ' + dayName(iso);
+  return `${n < 7 ? dayName(iso) : dayName(iso).slice(0, 3) + ' ' + dayDate(iso)}, in ${n} days`;
+}
+function findNext(now) {
+  for (const day of data.days) {
+    const i = day.items.find(x => !over(day.date, x, now));
+    if (i) return { day, i };
+  }
+  return null;
+}
+const mark = now => { const n = findNext(now); return now.date + (n ? n.day.date + n.day.items.map(i => +over(n.day.date, i, now)).join('') : ''); };
+
+/* ---------- copying ---------- */
+function oldCopy(text) {
+  const t = document.createElement('textarea');
+  t.value = text;
+  t.readOnly = true;
+  t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.append(t);
+  t.focus({ preventScroll: true });
+  t.select();
+  t.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  t.remove();
+  return ok;
+}
+function put(text) {
+  let p;
+  try { p = navigator.clipboard.writeText(text); } catch { return Promise.resolve(oldCopy(text)); }
+  return Promise.race([p.then(() => true), new Promise((_, no) => setTimeout(no, 900))]).catch(() => oldCopy(text));
+}
+// a picture to find the row by; it is only drawn, never part of what gets copied (her ask, 27 Dec 2026)
+function pin(sign) {
+  const e = el('span', 'pin', sign);
+  e.setAttribute('aria-hidden', 'true');
+  return e;
+}
+function copyButton(text, face, idle, sign) {
+  const st = el('span', 'st'), b = el('button', 'copy', sign ? pin(sign) : null, face, st);
+  const show = ok => { b.classList.toggle('ok', ok); st.replaceChildren(ok ? 'Copied' : idle, icon(ok ? 'ok' : 'copy')); };
+  st.setAttribute('aria-live', 'polite');
+  b.type = 'button';
+  show(false);
+  let timer;
+  b.onclick = () => put(text).then(ok => {
+    clearTimeout(timer);
+    try { tg.HapticFeedback.notificationOccurred(ok ? 'success' : 'warning'); } catch {}
+    if (ok) {
+      show(true);
+      timer = setTimeout(show, 3000, false);
+    } else {                        // no way to copy here: the button turns into selected text
+      const s = el('div', 'sel', text);
+      b.replaceWith(s, el('p', 'hint', 'Press and hold to copy.'));
+      getSelection().selectAllChildren(s);
+    }
+  });
+  return b;
+}
+const address = i => i.copy ? copyButton(i.copy, el('span', 'face', i.copy), 'Copy', '\u{1F4CD}') : null;
+
+/* ---------- drawing ---------- */
+function facts(i) {
+  const out = [];
+  if (i.leave) out.push(el('p', 'go', pin(/taxi/i.test(i.leave) ? '\u{1F695}' : '\u{1F6B6}\u200D\u2640\uFE0F'), i.leave));
+  if (i.note) out.push(el('p', 'note', i.note));
+  if (i.address) out.push(el('p', 'extra', i.address));
+  if (i.floor) out.push(el('p', 'extra', el('b', '', i.floor)));
+  if (i.bring) out.push(el('p', 'extra', el('b', '', 'Bring: '), i.bring.join(', ')));
+  return out;
+}
+function actions(i, gone) {
+  const out = [], a = address(i);
+  if (a) out.push(a);
+  if (i.phone) {
+    const c = el('a', 'call', icon('call'), i.phone);
+    c.href = 'tel:' + i.phone.replace(/[^+\d]/g, '');
+    out.push(c);
+  }
+  for (const t of (!gone && i.texts) || []) {
+    out.push(el('details', '', el('summary', '', t.label, icon('down')),
+      el('div', '', el('p', 'long', t.text), copyButton(t.text, el('span', '', 'Copy this text'), ''))));
+  }
+  return out;
+}
+const span = i => i.time ? i.time[0].toUpperCase() + i.time.slice(1) + (i.end ? ' \u2013 ' + i.end : '') : '';
+function item(i, state) {
+  const up = state === 'next';
+  const body = el('div', '');
+  if (i.time) body.append(el('p', 'time', span(i), up ? el('span', 'tag', 'Up next') : null));
+  body.append(el('p', 'what', i.what, up && !i.time ? el('span', 'tag', 'Up next') : null));
+  if (state === 'gone') { if (i.floor) body.append(el('p', 'extra', i.floor)); } else if (!up) body.append(...facts(i));
+  return el('div', 'item' + (i.time ? '' : ' solo') + (state === 'gone' ? ' gone' : ''),
+    el('div', 'head', el('span', 'ico', i.icon || '\u2022'), body), ...(up ? [] : actions(i, state === 'gone')));
+}
+function group(title, sub, rows) {
+  return el('section', '', el('div', 'day', el('h2', '', title), sub ? el('span', '', sub) : null), el('div', 'box', ...rows));
+}
+function render() {
+  const now = clock(), next = findNext(now), out = [];
+  sign = mark(now);
+  const top = el('div', 'next');
+  if (next) {
+    const { day, i } = next, rel = el('p', 'rel', relative(day.date, i, now));
+    rel.id = 'rel';
+    top.append(rel);
+    if (i.time) top.append(el('p', 'time', span(i)));
+    top.append(i.icon ? el('h1', 'duo', el('span', '', i.icon), el('span', '', i.what)) : el('h1', '', i.what));
+    top.append(...facts(i), ...actions(i));
+  } else {
+    top.append(el('h1', '', 'Nothing booked'), el('p', 'note', 'Suspiciously free. Enjoy it.'));
+  }
+  // an empty today is still shown, first (her 'Where is today!', 27 Dec 2026)
+  if (next && !data.days.some(d => d.date === now.date && d.items.length)) {
+    out.push(group('Today', dayName(now.date).slice(0, 3) + ' ' + dayDate(now.date),
+      [item({ icon: '\u{1F33F}', what: 'Nothing booked', note: 'Free day.' }, '')]));
+  }
+  out.push(top);
+  const s = el('p', 'stale'); s.id = 'stale'; s.hidden = true;
+  out.push(s);
+
+  const far = [];
+  for (const day of data.days) {
+    const n = gap(day.date, now);
+    if (n < 0 || !day.items.length) continue;
+    const rows = day.items.map(i => item(i, next && i === next.i ? 'next' : over(day.date, i, now) ? 'gone' : ''));
+    if (n < 7) out.push(group(n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : dayName(day.date),
+      (n < 2 ? dayName(day.date).slice(0, 3) + ' ' : '') + dayDate(day.date), rows));
+    else far.push(group(dayDate(day.date), dayName(day.date), rows));
+  }
+  out.push(...far);
+  if (data.later.length) out.push(group('Later', 'no date yet', data.later.map(i => item(i, ''))));
+  const [first, ...rest] = data.always;
+  if (rest.length) out.push(group('Handy', '', rest.map(i => el('div', 'item', el('p', 'what', i.label), address(i)))));
+  const f = el('footer', ''); f.id = 'foot';
+  out.push(f);
+  main.replaceChildren(...out);
+  bar.replaceChildren();
+  if (first) bar.append(el('div', 'bar', el('div', '',
+    copyButton(first.copy, el('span', 'face', el('span', 'lab', first.label), first.copy), 'Copy', /home/i.test(first.label) ? '\u{1F3E0}' : '\u{1F4CD}'))));
+  foot();
+}
+function foot() {
+  const f = document.getElementById('foot'), s = document.getElementById('stale');
+  if (!f || !data) return;
+  const day = data.updated.slice(0, 10), at = `${dayName(day).slice(0, 3)} ${dayDate(day)}`;
+  f.textContent = `${offline ? 'No connection, saved copy. ' : ''}Updated ${at}, ${data.updated.slice(11, 16)}`;
+  s.hidden = Date.now() - Date.parse(data.updated) < 3 * 864e5;
+  s.textContent = 'updated ' + at;
+}
+function tick() {
+  if (!data) return;
+  const now = clock(), next = findNext(now), rel = document.getElementById('rel');
+  if (mark(now) !== sign) return render();
+  if (rel && next) rel.textContent = relative(next.day.date, next.i, now);
+  foot();
+}
+
+/* ---------- start ---------- */
+load();
+setInterval(tick, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); load(); } });
+addEventListener('online', load);
+addEventListener('hashchange', load);
+
+const s = document.createElement('script');
+s.src = 'https://telegram.org/js/telegram-web-app.js';
+s.async = true;
+s.onload = () => {
+  tg = window.Telegram && Telegram.WebApp;
+  if (!tg) return;
+  const can = v => { try { return tg.isVersionAtLeast(v); } catch { return false; } };
+  const run = f => { try { f(); } catch {} };
+  run(() => tg.ready());
+  run(() => tg.expand());
+  if (can('6.1')) { run(() => tg.setHeaderColor('#15141b')); run(() => tg.setBackgroundColor('#15141b')); }
+  if (can('7.7')) run(() => tg.disableVerticalSwipes());
+  if (can('7.10')) run(() => tg.setBottomBarColor('#15141b'));
+};
+document.head.append(s);
+})();
+</script>
+</body>
+</html>
